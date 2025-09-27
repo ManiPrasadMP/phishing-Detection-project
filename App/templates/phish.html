@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Phishing URL Detection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: rgb(255, 255, 255);
+        }
+        .hero {
+            background-image: linear-gradient(to bottom, #94acca, #3f3382e0);
+        }
+        .container {
+            background-color: rgba(55, 108, 69,0.1);
+            
+            
+            box-shadow: 0 2px 4px rgba(55, 108, 69, 0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #532e2e7b;
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #000;
+            color: rgb(11, 9, 9);
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 18px;
+        }
+        .phishing {
+            background-color: #ffebee;
+            border: 2px solid #ef5350;
+            color: #c62828;
+        }
+        .legitimate {
+            background-color: #e8f5e9;
+            border: 2px solid #66bb6a;
+            color: #2e7d32;
+        }
+        .error {
+            background-color: #fff3e0;
+            border: 2px solid #ff9800;
+            color: #e65100;
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #333;
+        }
+        .bt1{
+            display : 'none';
+        }
+    </style>
+</head>
+<body>
+    <header class="bg-gray-800 py-4">
+        <nav class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl text-gray-200">Phishing Detector</h1>
+            <ul class="flex items-center">
+                <li class="mr-6"><a href="index.html" class="text-gray-200 hover:text-gray-200" onclick="loadpage('index.html')">Main Page</a></li>
+                <li class="mr-6"><a href="phish.html" class="text-gray-200 hover:text-gray-200" onclick="loadpage('phish.html')">Home</a></li>
+                <li class="mr-6"><a href="about.html" class="text-gray-200 hover:text-gray-200" onclick="loadpage('about.html')">About</a></li>
+                <li><a href="contact.html" class="text-gray-200 hover:text-gray-200" onclick="loadpage('contact.html')">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="container hero bg-gray-100 py-12 rounded-lg shadow-md">
+        <h1 class="text-4xl font-bold mb-4 text-center">Phishing URL Detection</h1>
+        <p class="text-lg mb-8 text-center">Detecting phishing websites in a simple way</p>      
+        <form method="post" class="flex flex-col w-1/2 mx-auto">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="{{ form.url.id_for_label }}">Enter URL:</label>
+                {{ form.url }}
+            </div>
+            <button type="submit" class="bg-gray-700 hover:bg-gray-400 text-white font-bold py-2 px-4 rounded-lg mt-4 bt1">Check URL</button>
+        </form>
+
+        {% if result %}
+            <div class="result {% if is_phishing %}phishing{% else %}legitimate{% endif %}">
+                {{ result }}
+            </div>
+        {% endif %}
+
+        {% if error %}
+            <div class="result error">
+                {{ error }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
